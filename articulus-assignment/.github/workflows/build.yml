@@ -1,0 +1,19 @@
+name: build-and-test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenGL/GLUT
+        run: sudo apt-get update && sudo apt-get install -y freeglut3-dev cmake g++
+      - name: Configure
+        run: cmake -S . -B build
+      - name: Build both programs and the tests
+        run: cmake --build build
+      - name: Run geometry tests
+        run: ctest --test-dir build --output-on-failure
